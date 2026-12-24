@@ -10,5 +10,5 @@ export type PublicCategory = typeof categoryGroups[number]['categories'][number]
 export type Category = Exclude<PublicCategory,'レッドヴァイン・カード'> | typeof cardCategories[number];
 export const categories: Category[] = categoryGroups.flatMap(g=>[...g.categories] as PublicCategory[]).flatMap(c=>c==='レッドヴァイン・カード'?[...cardCategories]:[c]);
 export function isCard(category:string){return (cardCategories as readonly string[]).includes(category);}
-export type Entry = {id:string;title:string;category:Category;group:string;description:string;details:string;combo?:string;price:string;code:string;source:string;mapUrl:string;imageUrl:string;recommended:boolean;published:boolean;updated:string;mapId?:string;mapX?:number;mapY?:number};
+export type Entry = {id:string;title:string;category:Category;group:string;description:string;details:string;combo?:string;price:string;code:string;source:string;mapUrl:string;imageUrl:string;recommended:boolean;published:boolean;updated:string;floor?:string;aliases?:string;mapId?:string;mapX?:number;mapY?:number};
 export type Catalog = {revision:number;updated:string;items:Entry[]};
